@@ -1,0 +1,60 @@
+# Chaos: short-horizon volatility harvesting.
+# Buys small dips against the day/week median and sells on tiny gains.
+# Backtested ~1y: profitable in every window, but ~3000 trades/year and
+# breakeven slippage is ~7 bps. No stop-loss exists, so size it small.
+interval = 5
+platform = "alpaca"
+
+[[tactics]]
+name = "SPY"
+
+[tactics.buy]
+for = { stock = "SPY" }
+when = { below_median_percent = 1.0, median_period = "week" }
+do = { buy_percent = 25 }
+
+[tactics.sell]
+for = { stock = "SPY" }
+when = { gain_above_percent = 0.5 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "VIXY"
+
+[tactics.buy]
+for = { stock = "VIXY" }
+when = { below_median_percent = 1.0, median_period = "day" }
+do = { buy_percent = 25 }
+
+[tactics.sell]
+for = { stock = "VIXY" }
+when = { gain_above_percent = 0.5 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "VXX"
+
+[tactics.buy]
+for = { stock = "VXX" }
+when = { below_median_percent = 1.0, median_period = "day" }
+do = { buy_percent = 25 }
+
+[tactics.sell]
+for = { stock = "VXX" }
+when = { gain_above_percent = 0.25 }
+do = { sell_all = true }
+
+# SH is kept as a hedge: alone it is ~flat, but removing it drops the
+# combined backtest from ~+14% to ~+1%.
+[[tactics]]
+name = "SH"
+
+[tactics.buy]
+for = { stock = "SH" }
+when = { below_median_percent = 1.0, median_period = "day" }
+do = { buy_percent = 25 }
+
+[tactics.sell]
+for = { stock = "SH" }
+when = { gain_above_percent = 2.0 }
+do = { sell_all = true }
