@@ -1,0 +1,99 @@
+# Energy & Minerals: mean reversion on energy ETFs, uranium and rare-earth names.
+# Parameters were picked per ticker from a dip x gain sweep over ~1y of minute
+# bars, choosing the smoothest plateau rather than the single best cell.
+# Dropped because no thresholds were profitable (persistent downtrends with no
+# stop-loss): UUUU, URG, SMR, REE, LEU, LTBR, REMX, URA. TMRG has no bar data.
+# Volatile single names need deep dips (6-12% below median).
+interval = 5
+platform = "alpaca"
+
+[[tactics]]
+name = "XLE"
+
+[tactics.buy]
+for = { stock = "XLE" }
+when = { below_median_percent = 1.0, median_period = "week" }
+do = { buy_percent = 15 }
+
+[tactics.sell]
+for = { stock = "XLE" }
+when = { gain_above_percent = 8.0 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "VDE"
+
+[tactics.buy]
+for = { stock = "VDE" }
+when = { below_median_percent = 2.0, median_period = "month" }
+do = { buy_percent = 10 }
+
+[tactics.sell]
+for = { stock = "VDE" }
+when = { gain_above_percent = 8.0 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "CCJ"
+
+[tactics.buy]
+for = { stock = "CCJ" }
+when = { below_median_percent = 6.0, median_period = "month" }
+do = { buy_percent = 10 }
+
+[tactics.sell]
+for = { stock = "CCJ" }
+when = { gain_above_percent = 1.0 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "MP"
+
+[tactics.buy]
+for = { stock = "MP" }
+when = { below_median_percent = 12.0, median_period = "month" }
+do = { buy_percent = 8 }
+
+[tactics.sell]
+for = { stock = "MP" }
+when = { gain_above_percent = 3.0 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "NXE"
+
+[tactics.buy]
+for = { stock = "NXE" }
+when = { below_median_percent = 12.0, median_period = "month" }
+do = { buy_percent = 8 }
+
+[tactics.sell]
+for = { stock = "NXE" }
+when = { gain_above_percent = 3.0 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "URNM"
+
+[tactics.buy]
+for = { stock = "URNM" }
+when = { below_median_percent = 12.0, median_period = "month" }
+do = { buy_percent = 6 }
+
+[tactics.sell]
+for = { stock = "URNM" }
+when = { gain_above_percent = 6.0 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "DNN"
+
+[tactics.buy]
+for = { stock = "DNN" }
+when = { below_median_percent = 4.5, median_period = "week" }
+do = { buy_percent = 4 }
+
+[tactics.sell]
+for = { stock = "DNN" }
+when = { gain_above_percent = 1.0 }
+do = { sell_all = true }

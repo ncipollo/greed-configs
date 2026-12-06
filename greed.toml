@@ -11,7 +11,7 @@ do = { sell_all = true }
 
 [[strategies]]
 name = "ETFs"
-path = "etf.csv"
+path = "etf.toml"
 portfolio_percent = 40.0
 
 [[strategies]]
@@ -26,7 +26,7 @@ portfolio_percent = 20.0
 
 [[strategies]]
 name = "Energy & Minerals"
-path = "energy-minerals.csv"
+path = "energy-minerals.toml"
 portfolio_percent = 10.0
 
 [[strategies]]

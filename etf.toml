@@ -1,3 +1,9 @@
+# ETFs: mean reversion on broad-market ETFs (VTI, VEA, VWO, VIG).
+# Buys dips against the weekly (VIG: monthly) median, sells on a small gain.
+# Parameters were picked per ticker from a dip x gain sweep over ~1y of
+# minute bars, choosing the smoothest plateau rather than the single best cell.
+# VTEB (bond ETF) was dropped: it barely moves, so no thresholds were profitable.
+# No stop-loss exists, so a persistent downtrend leaves positions stuck.
 interval = 5
 platform = "alpaca"
 
@@ -6,25 +12,12 @@ name = "VTI"
 
 [tactics.buy]
 for = { stock = "VTI" }
-when = { below_median_percent = 1.0 }
-do = { buy_percent = 24 }
+when = { below_median_percent = 1.5, median_period = "week" }
+do = { buy_percent = 28 }
 
 [tactics.sell]
 for = { stock = "VTI" }
-when = { gain_above_percent = 1.2 }
-do = { sell_all = true }
-
-[[tactics]]
-name = "SH"
-
-[tactics.buy]
-for = { stock = "SH" }
-when = { below_median_percent = 1.0 }
-do = { buy_percent = 6 }
-
-[tactics.sell]
-for = { stock = "SH" }
-when = { gain_above_percent = 1.0 }
+when = { gain_above_percent = 0.75 }
 do = { sell_all = true }
 
 [[tactics]]
@@ -32,12 +25,12 @@ name = "VEA"
 
 [tactics.buy]
 for = { stock = "VEA" }
-when = { below_median_percent = 0.9 }
-do = { buy_percent = 20 }
+when = { below_median_percent = 1.0, median_period = "week" }
+do = { buy_percent = 24 }
 
 [tactics.sell]
 for = { stock = "VEA" }
-when = { gain_above_percent = 0.9 }
+when = { gain_above_percent = 0.75 }
 do = { sell_all = true }
 
 [[tactics]]
@@ -45,12 +38,12 @@ name = "VWO"
 
 [tactics.buy]
 for = { stock = "VWO" }
-when = { below_median_percent = 1.1 }
-do = { buy_percent = 15 }
+when = { below_median_percent = 3.0, median_period = "week" }
+do = { buy_percent = 18 }
 
 [tactics.sell]
 for = { stock = "VWO" }
-when = { gain_above_percent = 1.25 }
+when = { gain_above_percent = 1.5 }
 do = { sell_all = true }
 
 [[tactics]]
@@ -58,49 +51,10 @@ name = "VIG"
 
 [tactics.buy]
 for = { stock = "VIG" }
-when = { below_median_percent = 1.8 }
-do = { buy_percent = 8 }
+when = { below_median_percent = 0.5, median_period = "month" }
+do = { buy_percent = 12 }
 
 [tactics.sell]
 for = { stock = "VIG" }
-when = { gain_above_percent = 1.25 }
-do = { sell_all = true }
-
-[[tactics]]
-name = "XLE"
-
-[tactics.buy]
-for = { stock = "XLE" }
-when = { below_median_percent = 1.2 }
-do = { buy_percent = 5 }
-
-[tactics.sell]
-for = { stock = "XLE" }
-when = { gain_above_percent = 0.55 }
-do = { sell_all = true }
-
-[[tactics]]
-name = "VTEB"
-
-[tactics.buy]
-for = { stock = "VTEB" }
-when = { below_median_percent = 0.5 }
-do = { buy_percent = 15 }
-
-[tactics.sell]
-for = { stock = "VTEB" }
-when = { gain_above_percent = 0.3 }
-do = { sell_all = true }
-
-[[tactics]]
-name = "VXX"
-
-[tactics.buy]
-for = { stock = "VXX" }
-when = { below_median_percent = 4.9 }
-do = { buy_percent = 7.0 }
-
-[tactics.sell]
-for = { stock = "VXX" }
-when = { gain_above_percent = 3.4 }
+when = { gain_above_percent = 4.0 }
 do = { sell_all = true }
