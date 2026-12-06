@@ -1,0 +1,193 @@
+# Tech: mean reversion on large tech stocks and tech ETFs.
+# Buys dips against the 30-day median and sells on a modest gain. Thresholds
+# are scaled by volatility: 1x for ETFs (QQQ, VGT, AIQ, FTEC), 1.5x for
+# megacaps (AAPL, MSFT, GOOGL, AMZN, CRM), 2x for high-beta names (META,
+# NFLX, NVDA, AMD, AVGO). Base rule: buy 3% below median, sell at +2%.
+# Backtest ~1y, no costs: +13.2% (~4000 trades). Neighbouring params gave
+# +10-13%, so it is a plateau, not a spike. No stop-loss exists, so a
+# persistent downtrend leaves positions stuck (last 6 months were weaker).
+interval = 5
+platform = "alpaca"
+
+[[tactics]]
+name = "QQQ"
+
+[tactics.buy]
+for = { stock = "QQQ" }
+when = { below_median_percent = 3, median_period = "month" }
+do = { buy_percent = 15 }
+
+[tactics.sell]
+for = { stock = "QQQ" }
+when = { gain_above_percent = 2 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "VGT"
+
+[tactics.buy]
+for = { stock = "VGT" }
+when = { below_median_percent = 3, median_period = "month" }
+do = { buy_percent = 12 }
+
+[tactics.sell]
+for = { stock = "VGT" }
+when = { gain_above_percent = 2 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "NVDA"
+
+[tactics.buy]
+for = { stock = "NVDA" }
+when = { below_median_percent = 6, median_period = "month" }
+do = { buy_percent = 8 }
+
+[tactics.sell]
+for = { stock = "NVDA" }
+when = { gain_above_percent = 4 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "AAPL"
+
+[tactics.buy]
+for = { stock = "AAPL" }
+when = { below_median_percent = 4.5, median_period = "month" }
+do = { buy_percent = 8 }
+
+[tactics.sell]
+for = { stock = "AAPL" }
+when = { gain_above_percent = 3 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "AIQ"
+
+[tactics.buy]
+for = { stock = "AIQ" }
+when = { below_median_percent = 3, median_period = "month" }
+do = { buy_percent = 6 }
+
+[tactics.sell]
+for = { stock = "AIQ" }
+when = { gain_above_percent = 2 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "MSFT"
+
+[tactics.buy]
+for = { stock = "MSFT" }
+when = { below_median_percent = 4.5, median_period = "month" }
+do = { buy_percent = 8 }
+
+[tactics.sell]
+for = { stock = "MSFT" }
+when = { gain_above_percent = 3 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "GOOGL"
+
+[tactics.buy]
+for = { stock = "GOOGL" }
+when = { below_median_percent = 4.5, median_period = "month" }
+do = { buy_percent = 6 }
+
+[tactics.sell]
+for = { stock = "GOOGL" }
+when = { gain_above_percent = 3 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "AMZN"
+
+[tactics.buy]
+for = { stock = "AMZN" }
+when = { below_median_percent = 4.5, median_period = "month" }
+do = { buy_percent = 6 }
+
+[tactics.sell]
+for = { stock = "AMZN" }
+when = { gain_above_percent = 3 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "META"
+
+[tactics.buy]
+for = { stock = "META" }
+when = { below_median_percent = 6, median_period = "month" }
+do = { buy_percent = 5 }
+
+[tactics.sell]
+for = { stock = "META" }
+when = { gain_above_percent = 4 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "NFLX"
+
+[tactics.buy]
+for = { stock = "NFLX" }
+when = { below_median_percent = 6, median_period = "month" }
+do = { buy_percent = 4 }
+
+[tactics.sell]
+for = { stock = "NFLX" }
+when = { gain_above_percent = 4 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "FTEC"
+
+[tactics.buy]
+for = { stock = "FTEC" }
+when = { below_median_percent = 3, median_period = "month" }
+do = { buy_percent = 6 }
+
+[tactics.sell]
+for = { stock = "FTEC" }
+when = { gain_above_percent = 2 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "AMD"
+
+[tactics.buy]
+for = { stock = "AMD" }
+when = { below_median_percent = 6, median_period = "month" }
+do = { buy_percent = 4 }
+
+[tactics.sell]
+for = { stock = "AMD" }
+when = { gain_above_percent = 4 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "AVGO"
+
+[tactics.buy]
+for = { stock = "AVGO" }
+when = { below_median_percent = 6, median_period = "month" }
+do = { buy_percent = 4 }
+
+[tactics.sell]
+for = { stock = "AVGO" }
+when = { gain_above_percent = 4 }
+do = { sell_all = true }
+
+[[tactics]]
+name = "CRM"
+
+[tactics.buy]
+for = { stock = "CRM" }
+when = { below_median_percent = 4.5, median_period = "month" }
+do = { buy_percent = 3 }
+
+[tactics.sell]
+for = { stock = "CRM" }
+when = { gain_above_percent = 3 }
+do = { sell_all = true }
+

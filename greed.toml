@@ -16,7 +16,7 @@ portfolio_percent = 40.0
 
 [[strategies]]
 name = "Tech"
-path = "tech.csv"
+path = "tech.toml"
 portfolio_percent = 25.0
 
 [[strategies]]
@@ -31,6 +31,6 @@ portfolio_percent = 10.0
 
 [[strategies]]
 name = "Chaos"
-path = "chaos.csv"
+path = "chaos.toml"
 portfolio_percent = 5.0
 
